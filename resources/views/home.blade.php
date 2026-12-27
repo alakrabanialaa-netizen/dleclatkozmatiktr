@@ -41,7 +41,7 @@
     <div class="relative z-10 text-center text-white px-6 space-y-8 max-w-3xl pt-12">
         <div class="inline-flex items-center gap-2 bg-white/5 backdrop-blur-md border border-white/10 px-5 py-2 rounded-full">
             <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-            <span class="text-xs uppercase tracking-[0.25em] font-light text-stone-300">KOZMATIK BOTANICALS</span>
+            <span class="text-xs uppercase tracking-[0.25em] font-light text-stone-300">DL ECLAT BOTANICALS</span>
         </div>
 
         <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-tight text-stone-100 drop-shadow-2xl">
@@ -93,13 +93,13 @@
 <section class="bg-stone-950 py-20 border-t border-stone-900 overflow-hidden">
     <div class="max-w-7xl mx-auto px-6">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            
+
             <!-- Image Side (Right) -->
             <div class="relative group order-1 lg:order-1">
                 <div class="absolute -inset-1 bg-gradient-to-r from-amber-600/30 to-amber-900/20 rounded-3xl blur-2xl opacity-50 group-hover:opacity-80 transition duration-1000"></div>
                 <div class="relative aspect-[4/5] rounded-3xl overflow-hidden border border-stone-800 shadow-2xl">
-                    <img src="https://images.unsplash.com/photo-1608248597260-8f9f60bc9318?q=80&w=1000&auto=format&fit=crop" 
-                         alt="Botanical Serum" 
+                    <img src="https://images.unsplash.com/photo-1608248597260-8f9f60bc9318?q=80&w=1000&auto=format&fit=crop"
+                         alt="Botanical Serum"
                          class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
                     <div class="absolute bottom-6 left-6 right-6 p-4 bg-black/40 backdrop-blur-md rounded-xl border border-white/10">
@@ -114,7 +114,7 @@
                 <div class="inline-flex items-center gap-2 px-3 py-1 bg-amber-500/10 border border-amber-500/20 rounded-full text-amber-400 text-xs font-mono tracking-widest uppercase">
                     Premium Botanical Serum
                 </div>
-                
+
                 <h2 class="text-3xl sm:text-5xl font-light tracking-tight text-white leading-tight font-serif">
                     Doğal Işıltınızı <br> <span class="italic text-amber-200">Yeniden Keşfedin</span>
                 </h2>
@@ -151,13 +151,13 @@
 <section class="bg-stone-900/30 py-20 border-t border-stone-900 overflow-hidden">
     <div class="max-w-7xl mx-auto px-6">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            
+
             <!-- Text Content Side -->
             <div class="space-y-6 text-left" dir="ltr">
                 <div class="inline-flex items-center gap-2 px-3 py-1 bg-rose-500/10 border border-rose-500/20 rounded-full text-rose-300 text-xs font-mono tracking-widest uppercase">
                     Velvet Matte Lipstick Collection
                 </div>
-                
+
                 <h2 class="text-3xl sm:text-5xl font-light tracking-tight text-white leading-tight font-serif">
                     Kusursuz Dokunuş, <br> <span class="italic text-rose-200">Kalıcı Şıklık</span>
                 </h2>
@@ -185,8 +185,8 @@
             <div class="relative group">
                 <div class="absolute -inset-1 bg-gradient-to-r from-rose-600/20 to-amber-600/20 rounded-3xl blur-2xl opacity-50 group-hover:opacity-80 transition duration-1000"></div>
                 <div class="relative aspect-[4/5] rounded-3xl overflow-hidden border border-stone-800 shadow-2xl">
-                    <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?q=80&w=1000&auto=format&fit=crop" 
-                         alt="Luxury Lipstick" 
+                    <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?q=80&w=1000&auto=format&fit=crop"
+                         alt="Luxury Lipstick"
                          class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
                     <div class="absolute bottom-6 left-6 right-6 p-4 bg-black/40 backdrop-blur-md rounded-xl border border-white/10 text-right" dir="rtl">
@@ -246,7 +246,7 @@
 <!-- Consultation Modal / Chat Window -->
 <div id="consultationModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
     <div class="bg-stone-950 border border-stone-800 rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl relative">
-        
+
         <!-- Modal Header -->
         <div class="bg-stone-900 p-6 border-b border-stone-800 flex items-center justify-between">
             <div class="flex items-center gap-3">
@@ -266,7 +266,7 @@
         <!-- Form Body -->
         <form id="consultationForm" onsubmit="submitConsultation(event)" class="p-6 space-y-4 text-right" dir="rtl">
             @csrf
-            
+
             <div id="responseAlert" class="hidden p-3 rounded-xl text-xs"></div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -356,14 +356,13 @@
     }
 </script>
 
-
 <!-- Main Luxury Footer -->
 <footer class="bg-stone-950 text-stone-400 border-t border-stone-800/80 pt-20 pb-12">
     <div class="max-w-7xl mx-auto px-6">
-        
+
         <!-- Footer Columns Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-16 border-b border-stone-900">
-            
+
             <!-- Column 1: Contact Information (معلومات التواصل) -->
             <div class="space-y-4">
                 <h3 class="text-white text-base font-semibold tracking-wider uppercase border-b border-amber-500/30 pb-3">معلومات التواصل</h3>
@@ -378,7 +377,7 @@
                     </li>
                     <li class="flex items-center gap-3">
                         <span class="text-amber-500 text-sm">✉️</span>
-                        <a href="mailto:info@kozmatik.com" class="hover:text-amber-400 transition">info@kozmatik.com</a>
+                        <a href="mailto:info@dleclat.com" class="hover:text-amber-400 transition">info@dleclat.com</a>
                     </li>
                     <li class="flex items-center gap-3">
                         <span class="text-amber-500 text-sm">🕒</span>
@@ -391,7 +390,7 @@
             <div class="space-y-4">
                 <h3 class="text-white text-base font-semibold tracking-wider uppercase border-b border-amber-500/30 pb-3">جميع المنتجات</h3>
                 <ul class="space-y-2.5 text-xs font-light">
-                    <li><a href="#" class="hover:text-amber-400 transition">كوزمتيك & مكياج</a></li>
+                    <li><a href="#" class="hover:text-amber-400 transition">DL ECLAT & مكياج</a></li>
                     <li><a href="#" class="hover:text-amber-400 transition">العناية بالبشرة</a></li>
                     <li><a href="#" class="hover:text-amber-400 transition">العناية بالشعر</a></li>
                     <li><a href="#" class="hover:text-amber-400 transition">العناية بالجسم</a></li>
@@ -417,7 +416,7 @@
             <div class="space-y-4">
                 <h3 class="text-white text-base font-semibold tracking-wider uppercase border-b border-amber-500/30 pb-3">عن الماركة</h3>
                 <p class="text-xs text-stone-400 font-light leading-relaxed">
-                    نقدم لكِ أفضل مستحضرات التجميل والعناية الفاخرة المصممة بمكونات طبيعية لتعزيز جمالك وإشراقتك اليومية.
+                    نقدم لكِ في DL ECLAT أفضل مستحضرات التجميل والعناية الفاخرة المصممة بمكونات طبيعية لتعزيز جمالك وإشراقتك اليومية.
                 </p>
                 <div class="pt-2">
                     <span class="text-[10px] uppercase tracking-widest text-amber-500 font-semibold block mb-2">اشتركي للتوصل بجديدنا</span>
@@ -460,7 +459,7 @@
 
         <!-- Copyright -->
         <div class="text-center text-[11px] text-stone-600 pt-8 font-light">
-            &copy; {{ date('Y') }} KOZMATIK. Tous droits réservés. Designed for Luxury.
+            &copy; {{ date('Y') }} DL ECLAT. Tous droits réservés. Designed for Luxury.
         </div>
 
     </div>
