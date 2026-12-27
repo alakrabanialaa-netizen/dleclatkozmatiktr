@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KOZMATIK | متجر العناية والجمال</title>
+    <title>D’L ÉCLAT</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
     <style> body { font-family: 'Tajawal', sans-serif; } </style>
@@ -14,7 +14,7 @@
     <header class="absolute top-0 left-0 w-full z-50 bg-gradient-to-b from-black/80 via-black/40 to-transparent">
         <div class="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between">
             <a href="{{ route('home') }}" class="text-2xl font-bold tracking-[0.2em] text-white uppercase drop-shadow">
-                KOZMATIK
+                D’L ÉCLAT
             </a>
 
             <nav class="hidden md:flex space-x-8 space-x-reverse font-light text-stone-200 text-sm tracking-wide">
@@ -44,9 +44,9 @@
     <!-- Dark Luxury Footer -->
     <footer class="bg-black text-stone-500 py-12 border-t border-stone-900">
         <div class="max-w-7xl mx-auto px-4 text-center space-y-4">
-            <h3 class="text-xl font-bold text-white tracking-widest uppercase">KOZMATIK</h3>
+            <h3 class="text-xl font-bold text-white tracking-widest uppercase">D’L ÉCLAT</h3>
             <p class="text-xs text-stone-400">عناية فاخرة ومنتجات تجميل طبيعية مصممة خصيصاً لإبراز جمالك.</p>
-            <p class="text-xs text-stone-600 pt-6 border-t border-stone-900">&copy; {{ date('Y') }} KOZMATIK. جميع الحقوق محفوظة.</p>
+            <p class="text-xs text-stone-600 pt-6 border-t border-stone-900">&copy; {{ date('Y') }} D’L ÉCLAT. جميع الحقوق محفوظة.</p>
         </div>
     </footer>
 
