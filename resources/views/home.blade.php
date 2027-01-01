@@ -213,12 +213,12 @@
         }
         .animate-subtle { animation: float-subtle 5s ease-in-out infinite; }
     </style>
-
-    <!-- Background Video (ضع الفيديو الجديد في public/videos/hero.mp4 أو غيّر الرابط) -->
-    <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover opacity-55">
-        <source src="{{ asset('videos/hero.mp4') }}" type="video/mp4">
-        <source src="https://assets.mixkit.co/videos/preview/mixkit-woman-applying-creams-to-her-face-41553-large.mp4" type="video/mp4">
-    </video>
+<!-- Background Video -->
+<video autoplay loop muted playsinline preload="auto"
+       class="absolute inset-0 w-full h-full object-cover opacity-75">
+    <source src="https://qgcogsubsyvabqppkfbk.supabase.co/storage/v1/object/public/branding/1.mp4" type="video/mp4">
+    <source src="https://assets.mixkit.co/videos/preview/mixkit-woman-applying-creams-to-her-face-41553-large.mp4" type="video/mp4">
+</video>
 
     <!-- Vignette Overlay -->
     <div class="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/25 to-stone-950/80"></div>
