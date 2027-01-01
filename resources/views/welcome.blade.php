@@ -1,8 +1,163 @@
 @extends('layouts.app')
 
+@section('title', 'D’L ÉCLAT')
+
 @section('content')
-<!-- Luxury Minimalist Hero Banner -->
-<section class="relative w-full h-screen flex items-center justify-center overflow-hidden bg-stone-950">
+@php
+    $locale = app()->getLocale();
+    $copy = [
+        'ar' => [
+            'badge' => 'D’L ÉCLAT BOTANICALS',
+            'hero_1' => 'سر الإشراقة',
+            'hero_2' => 'الدائمة',
+            'hero_sub' => 'مستحضرات مصممة بعناية فائقة لتندمج مع جمالك الطبيعي وتمنح بشرتك العناية المستحقة.',
+            'cta_shop' => 'تصفحي المجموعة',
+            'cta_catalog' => 'الكتالوج الرقمي',
+            'float_tag' => 'Organic Formula',
+            'float_title' => 'إكسير العناية الفائقة',
+            'float_desc' => 'مكونات طبيعية 100% مستخلصة خصيصاً لاستعادة نضارة البشرة.',
+            'stat_desc' => 'نتائج ملحوظة من الأسابيع الأولى',
+            'cats_sub' => 'تشكيلاتنا الفاخرة',
+            'cats_title' => 'الأقسام الرئيسية',
+            'cats_desc' => 'منتجات مميزة ومصممة لعنايتك.',
+            'cats_cta' => 'استكشفي المجموعات',
+            'cats_empty' => 'لا توجد أقسام مضافة حالياً.',
+            'featured_sub' => 'اخترنا لكِ',
+            'featured_title' => 'المنتجات المميزة',
+            'featured_empty' => 'لا توجد منتجات مميزة لعرضها حالياً.',
+            'details' => 'التفاصيل',
+            'consult_btn' => 'استشارة طبيب مختص',
+            'consult_sub' => 'مجاناً عبر البريد الإلكتروني',
+            'consult_title' => 'استشارة أخصائي البشرة والتجميل',
+            'consult_online' => 'متصل الآن لمساعدتك',
+            'name_lbl' => 'الاسم الكامل *',
+            'email_lbl' => 'البريد الإلكتروني *',
+            'phone_lbl' => 'رقم الهاتف (اختياري)',
+            'skin_lbl' => 'نوع البشرة',
+            'msg_lbl' => 'مشكلتك أو استفسارك *',
+            'msg_ph' => 'اشرحي حالة بشرتك أو المنتجات التي ترغبين في الاستفسار عنها...',
+            'send_btn' => 'إرسال الاستشارة مجاناً',
+            'sending' => 'جاري الإرسال...',
+            'send_err' => 'حدث خطأ أثناء الإرسال، يرجى المحاولة لاحقاً.',
+            'f_contact' => 'معلومات التواصل',
+            'f_addr' => 'إسطنبول، تركيا - شارع الموضة',
+            'f_hours' => 'الإثنين - السبت: 9:00 ص - 8:00 م',
+            'f_products' => 'جميع المنتجات',
+            'f_policies' => 'سياسة الخصوصية',
+            'f_about' => 'عن الماركة',
+            'f_brand_desc' => 'نقدم لكِ في D’L ÉCLAT أفضل مستحضرات التجميل والعناية الفاخرة المصممة بمكونات طبيعية.',
+            'f_news_lbl' => 'اشتركي للتوصل بجديدنا',
+            'f_news_ph' => 'البريد الإلكتروني...',
+            'f_news_btn' => 'انضمام',
+            'cookie_p1' => 'نستخدم ملفات تعريف الارتباط لتحسين تجربة التصفح في D’L ÉCLAT.',
+            'cookie_p2' => 'للاطلاع على التفاصيل راجعي',
+            'cookie_link' => 'سياسة الخصوصية',
+            'cookie_btn' => 'موافقة وإغلاق',
+            'copyright' => 'D’L ÉCLAT. جميع الحقوق محفوظة.',
+        ],
+        'tr' => [
+            'badge' => 'D’L ÉCLAT BOTANICALS',
+            'hero_1' => 'Kalıcı Işıltının',
+            'hero_2' => 'Sırrı',
+            'hero_sub' => 'Doğal güzelliğinizle bütünleşen ve cildinize hak ettiği bakımı sunan özel formüller.',
+            'cta_shop' => 'Koleksiyonu Keşfet',
+            'cta_catalog' => 'Dijital Katalog',
+            'float_tag' => 'Organic Formula',
+            'float_title' => 'Yoğun Bakım İksiri',
+            'float_desc' => 'Cildin canlılığını geri kazandırmak için %100 doğal özler.',
+            'stat_desc' => 'İlk haftalardan itibaren gözle görülür sonuç',
+            'cats_sub' => 'Lüks Serilerimiz',
+            'cats_title' => 'Ana Kategoriler',
+            'cats_desc' => 'Bakımınız için özenle seçilmiş ürünler.',
+            'cats_cta' => 'Koleksiyonları İncele',
+            'cats_empty' => 'Henüz kategori eklenmedi.',
+            'featured_sub' => 'Sizin İçin Seçtiklerimiz',
+            'featured_title' => 'Öne Çıkan Ürünler',
+            'featured_empty' => 'Şu anda öne çıkan ürün bulunmuyor.',
+            'details' => 'Detaylar',
+            'consult_btn' => 'Uzman Doktor Danışmanlığı',
+            'consult_sub' => 'E-posta ile ücretsiz',
+            'consult_title' => 'Cilt ve Güzellik Uzmanı Danışmanlığı',
+            'consult_online' => 'Yardım için çevrimiçi',
+            'name_lbl' => 'Ad Soyad *',
+            'email_lbl' => 'E-posta *',
+            'phone_lbl' => 'Telefon (İsteğe bağlı)',
+            'skin_lbl' => 'Cilt Tipi',
+            'msg_lbl' => 'Sorunuz veya Talebiniz *',
+            'msg_ph' => 'Cilt durumunuzu veya sormak istediğiniz ürünleri yazın...',
+            'send_btn' => 'Ücretsiz Danışmanlık Gönder',
+            'sending' => 'Gönderiliyor...',
+            'send_err' => 'Gönderim sırasında bir hata oluştu, lütfen tekrar deneyin.',
+            'f_contact' => 'İletişim Bilgileri',
+            'f_addr' => 'İstanbul, Türkiye - Moda Caddesi',
+            'f_hours' => 'Pazartesi - Cumartesi: 09:00 - 20:00',
+            'f_products' => 'Tüm Ürünler',
+            'f_policies' => 'Gizlilik Politikası',
+            'f_about' => 'Marka Hakkında',
+            'f_brand_desc' => 'D’L ÉCLAT olarak doğal içerikli lüks bakım ve kozmetik ürünleri sunuyoruz.',
+            'f_news_lbl' => 'Yeniliklerden haberdar olun',
+            'f_news_ph' => 'E-posta adresi...',
+            'f_news_btn' => 'Katıl',
+            'cookie_p1' => 'D’L ÉCLAT deneyimini iyileştirmek için çerezler kullanıyoruz.',
+            'cookie_p2' => 'Detaylı bilgi için',
+            'cookie_link' => 'Gizlilik Politikası',
+            'cookie_btn' => 'Kabul et ve kapat',
+            'copyright' => 'D’L ÉCLAT. Tüm hakları saklıdır.',
+        ],
+        'en' => [
+            'badge' => 'D’L ÉCLAT BOTANICALS',
+            'hero_1' => 'The Secret to',
+            'hero_2' => 'Lasting Radiance',
+            'hero_sub' => 'Crafted formulations designed to harmonize with your natural beauty and give your skin the care it deserves.',
+            'cta_shop' => 'Explore Collection',
+            'cta_catalog' => 'Digital Catalog',
+            'float_tag' => 'Organic Formula',
+            'float_title' => 'Ultra Care Elixir',
+            'float_desc' => '100% botanical extracts formulated to restore skin vitality.',
+            'stat_desc' => 'Visible results from the first weeks',
+            'cats_sub' => 'Luxury Curations',
+            'cats_title' => 'Main Categories',
+            'cats_desc' => 'Signature products crafted for your routine.',
+            'cats_cta' => 'Explore Collections',
+            'cats_empty' => 'No categories available yet.',
+            'featured_sub' => 'Curated for You',
+            'featured_title' => 'Featured Products',
+            'featured_empty' => 'No featured products available right now.',
+            'details' => 'Details',
+            'consult_btn' => 'Specialist Consultation',
+            'consult_sub' => 'Free via email',
+            'consult_title' => 'Skin & Beauty Specialist Consultation',
+            'consult_online' => 'Online now to help',
+            'name_lbl' => 'Full Name *',
+            'email_lbl' => 'Email Address *',
+            'phone_lbl' => 'Phone (Optional)',
+            'skin_lbl' => 'Skin Type',
+            'msg_lbl' => 'Your Question or Concern *',
+            'msg_ph' => 'Describe your skin condition or the products you want to ask about...',
+            'send_btn' => 'Send Free Consultation',
+            'sending' => 'Sending...',
+            'send_err' => 'Something went wrong. Please try again later.',
+            'f_contact' => 'Contact Info',
+            'f_addr' => 'Istanbul, Turkey - Fashion Street',
+            'f_hours' => 'Mon - Sat: 9:00 AM - 8:00 PM',
+            'f_products' => 'All Products',
+            'f_policies' => 'Privacy Policy',
+            'f_about' => 'About the Brand',
+            'f_brand_desc' => 'At D’L ÉCLAT, we craft botanical luxury skincare and beauty essentials.',
+            'f_news_lbl' => 'Subscribe for updates',
+            'f_news_ph' => 'Email address...',
+            'f_news_btn' => 'Join',
+            'cookie_p1' => 'We use cookies to deliver the best experience on D’L ÉCLAT.',
+            'cookie_p2' => 'For more details, review our',
+            'cookie_link' => 'Privacy Policy',
+            'cookie_btn' => 'Accept and close',
+            'copyright' => 'D’L ÉCLAT. All rights reserved.',
+        ],
+    ][$locale] ?? [];
+@endphp
+
+<!-- Luxury Hero Banner -->
+<section class="relative w-full h-screen min-h-[620px] flex items-center justify-center overflow-hidden bg-[#FAF8F5]">
     <style>
         @keyframes float-subtle {
             0%, 100% { transform: translateY(0px); }
@@ -11,459 +166,266 @@
         .animate-subtle { animation: float-subtle 5s ease-in-out infinite; }
     </style>
 
-    <!-- Background Video -->
- <video autoplay loop muted playsinline preload="auto"
-       poster="https://qgcogsubsyvabqppkfbk.supabase.co/storage/v1/object/public/branding/CE6D2D27-FB6D-4FD9-A583-E17935F454AD.PNG"
-       class="absolute inset-0 w-full h-full object-cover opacity-70">
-    <source src="https://qgcogsubsyvabqppkfbk.supabase.co/storage/v1/object/public/branding/1.mp4" type="video/mp4">
-    <source src="https://assets.mixkit.co/videos/preview/mixkit-woman-applying-creams-to-her-face-41553-large.mp4" type="video/mp4">
-</video>
+    <video autoplay loop muted playsinline preload="metadata"
+           class="absolute inset-0 w-full h-full object-cover opacity-80">
+        <source src="https://qgcogsubsyvabqppkfbk.supabase.co/storage/v1/object/public/branding/1.mp4" type="video/mp4">
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-woman-applying-creams-to-her-face-41553-large.mp4" type="video/mp4">
+    </video>
 
-    <!-- Luxury Vignette Overlay -->
-    <div class="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/20 to-stone-950/80"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-[#FAF8F5] via-[#FAF8F5]/20 to-[#FAF8F5]/75"></div>
 
-    <!-- Floating Luxury Product Badge (Left) -->
-    <div class="absolute top-1/3 left-[6%] z-20 hidden xl:block animate-subtle pointer-events-none">
-        <div class="bg-black/40 backdrop-blur-2xl border border-white/10 p-5 rounded-2xl shadow-2xl max-w-xs space-y-2">
-            <span class="text-[10px] tracking-[0.2em] text-amber-400 font-semibold uppercase">Organic Formula</span>
-            <h4 class="text-sm font-medium text-white">إكسير العناية الفائقة</h4>
-            <p class="text-xs text-stone-400 font-light leading-relaxed">مكونات طبيعية 100% مستخلصة خصيصاً لاستعادة نضارة البشرة.</p>
+    <div class="absolute top-1/3 start-[6%] z-20 hidden xl:block animate-subtle pointer-events-none">
+        <div class="bg-white/85 backdrop-blur-xl border border-[#E7E2D8] p-5 rounded-2xl shadow-lg max-w-xs space-y-2 text-start">
+            <span class="text-[10px] tracking-[0.2em] text-amber-800 font-semibold uppercase">{{ $copy['float_tag'] }}</span>
+            <h4 class="text-sm font-semibold text-stone-900">{{ $copy['float_title'] }}</h4>
+            <p class="text-xs text-stone-600 font-light leading-relaxed">{{ $copy['float_desc'] }}</p>
         </div>
     </div>
 
-    <!-- Floating Stat Badge (Right) -->
-    <div class="absolute bottom-1/3 right-[6%] z-20 hidden xl:block animate-subtle pointer-events-none" style="animation-delay: 2s;">
-        <div class="bg-black/40 backdrop-blur-2xl border border-white/10 p-5 rounded-2xl shadow-2xl text-right space-y-1">
-            <div class="text-2xl font-light text-amber-200 tracking-wider">98%</div>
-            <p class="text-xs text-stone-300 font-light">نتائج ملحوظة من الأسابيع الأولى</p>
+    <div class="absolute bottom-1/3 end-[6%] z-20 hidden xl:block animate-subtle pointer-events-none" style="animation-delay: 2s;">
+        <div class="bg-white/85 backdrop-blur-xl border border-[#E7E2D8] p-5 rounded-2xl shadow-lg text-end space-y-1">
+            <div class="text-2xl font-semibold text-amber-800 tracking-wider">98%</div>
+            <p class="text-xs text-stone-700 font-light">{{ $copy['stat_desc'] }}</p>
         </div>
     </div>
 
-    <!-- Main Hero Content -->
-    <div class="relative z-10 text-center text-white px-6 space-y-8 max-w-3xl pt-12">
-        <div class="inline-flex items-center gap-2 bg-white/5 backdrop-blur-md border border-white/10 px-5 py-2 rounded-full">
-            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-            <span class="text-xs uppercase tracking-[0.25em] font-light text-stone-300">DL ECLAT BOTANICALS</span>
+    <div class="relative z-10 text-center text-stone-900 px-6 space-y-8 max-w-3xl pt-12">
+        <div class="inline-flex items-center gap-2 bg-white/80 backdrop-blur-md border border-[#E7E2D8] px-5 py-2 rounded-full">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-700 animate-pulse"></span>
+            <span class="text-xs uppercase tracking-[0.25em] font-medium text-stone-700">{{ $copy['badge'] }}</span>
         </div>
 
-        <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-tight text-stone-100 drop-shadow-2xl">
-            سر الإشراقة <br> <span class="font-light italic text-amber-200/90">الدائمة</span>
+        <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-tight text-stone-900">
+            {{ $copy['hero_1'] }} <br> <span class="font-light italic text-amber-800">{{ $copy['hero_2'] }}</span>
         </h1>
 
-        <p class="text-stone-300 text-sm sm:text-base md:text-lg font-light max-w-xl mx-auto leading-relaxed drop-shadow">
-            مستحضرات مصممة بعناية فائقة لتندمج مع جمالك الطبيعي وتمنح بشرتك العناية المستحقة.
+        <p class="text-stone-700 text-sm sm:text-base md:text-lg font-normal max-w-xl mx-auto leading-relaxed">
+            {{ $copy['hero_sub'] }}
         </p>
 
         <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a href="{{ route('shop.index') }}" class="w-full sm:w-auto bg-amber-600 hover:bg-amber-500 text-white font-medium text-xs tracking-widest uppercase px-9 py-4 rounded-full transition-all duration-300 shadow-xl hover:scale-105">
-                تصفحي المجموعة
+            <a href="{{ route('shop.index') }}" class="w-full sm:w-auto bg-amber-700 hover:bg-amber-800 text-white font-medium text-xs tracking-widest uppercase px-9 py-4 rounded-full transition-all duration-300 shadow-lg">
+                {{ $copy['cta_shop'] }}
             </a>
-            <a href="{{ route('catalog') }}" class="w-full sm:w-auto bg-white/5 hover:bg-white/10 border border-white/20 backdrop-blur-md text-white font-medium text-xs tracking-widest uppercase px-9 py-4 rounded-full transition-all duration-300">
-                الكتالوج الرقمي
+            <a href="{{ route('catalog') }}" class="w-full sm:w-auto bg-white/85 hover:bg-white border border-[#DFD8CC] text-stone-900 font-medium text-xs tracking-widest uppercase px-9 py-4 rounded-full transition-all duration-300">
+                {{ $copy['cta_catalog'] }}
             </a>
         </div>
     </div>
 </section>
 
 <!-- Categories Section -->
-<section class="max-w-7xl mx-auto px-6 py-24 bg-stone-950">
+<section class="max-w-7xl mx-auto px-6 py-24">
     <div class="flex flex-col items-center space-y-3 mb-16 text-center">
-        <span class="text-xs text-amber-500 uppercase tracking-[0.2em] font-medium">تشكيلاتنا الفاخرة</span>
-        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-wide">الأقسام الرئيسية</h2>
+        <span class="text-xs text-amber-800 uppercase tracking-[0.2em] font-semibold">{{ $copy['cats_sub'] }}</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-stone-900 tracking-wide">{{ $copy['cats_title'] }}</h2>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         @forelse($categories as $category)
-            <div class="group bg-stone-900/40 border border-stone-800/80 rounded-2xl p-8 text-center space-y-4 hover:border-amber-500/50 hover:bg-stone-900/80 transition-all duration-500 flex flex-col justify-between">
+            <div class="group bg-white border border-[#E7E2D8] rounded-2xl p-8 text-center space-y-4 hover:border-amber-700/50 transition-all duration-300 flex flex-col justify-between shadow-sm">
                 <div class="space-y-3">
-                    <h3 class="text-xl font-medium text-stone-100 group-hover:text-amber-300 transition">{{ $category->name }}</h3>
-                    <p class="text-xs text-stone-400 font-light leading-relaxed">{{ $category->description ?? 'منتجات مميزة ومصممة لعنايتك.' }}</p>
+                    <h3 class="text-xl font-semibold text-stone-900 group-hover:text-amber-800 transition">{{ $category->name }}</h3>
+                    <p class="text-xs text-stone-600 font-light leading-relaxed">{{ $category->description ?? $copy['cats_desc'] }}</p>
                 </div>
-                <div class="pt-4 border-t border-stone-800/40">
-                    <a href="{{ route('shop.index', ['category' => $category->id]) }}" class="inline-block text-amber-400 font-medium hover:underline text-xs tracking-wider">
-                        استكشفي المجموعات &rarr;
+                <div class="pt-4 border-t border-[#EFEAE0]">
+                    <a href="{{ route('shop.index', ['category' => $category->id]) }}" class="inline-block text-amber-800 font-medium hover:underline text-xs tracking-wider">
+                        {{ $copy['cats_cta'] }} &rarr;
                     </a>
                 </div>
             </div>
         @empty
-            <p class="text-center text-stone-500 col-span-4">لا توجد أقسام مضافة حالياً.</p>
+            <p class="text-center text-stone-500 col-span-4">{{ $copy['cats_empty'] }}</p>
         @endforelse
     </div>
 </section>
 
-<!-- 🌟 SHOWCASE SECTION 1: Image Right, Turkish/English Content Left -->
-<section class="bg-stone-950 py-20 border-t border-stone-900 overflow-hidden">
-    <div class="max-w-7xl mx-auto px-6">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-
-            <!-- Image Side (Right) -->
-            <div class="relative group order-1 lg:order-1">
-                <div class="absolute -inset-1 bg-gradient-to-r from-amber-600/30 to-amber-900/20 rounded-3xl blur-2xl opacity-50 group-hover:opacity-80 transition duration-1000"></div>
-                <div class="relative aspect-[4/5] rounded-3xl overflow-hidden border border-stone-800 shadow-2xl">
-                    <img src="https://images.unsplash.com/photo-1608248597260-8f9f60bc9318?q=80&w=1000&auto=format&fit=crop"
-                         alt="Botanical Serum"
-                         class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
-                    <div class="absolute bottom-6 left-6 right-6 p-4 bg-black/40 backdrop-blur-md rounded-xl border border-white/10">
-                        <p class="text-amber-300 font-serif italic text-sm">Gelişmiş Cilt Yenileme Formülü</p>
-                        <p class="text-xs text-stone-300">Advanced Skin Renewal Formula</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Text Content Side (Left) -->
-            <div class="space-y-6 order-2 lg:order-2 text-left" dir="ltr">
-                <div class="inline-flex items-center gap-2 px-3 py-1 bg-amber-500/10 border border-amber-500/20 rounded-full text-amber-400 text-xs font-mono tracking-widest uppercase">
-                    Premium Botanical Serum
-                </div>
-
-                <h2 class="text-3xl sm:text-5xl font-light tracking-tight text-white leading-tight font-serif">
-                    Doğal Işıltınızı <br> <span class="italic text-amber-200">Yeniden Keşfedin</span>
-                </h2>
-
-                <p class="text-stone-400 text-sm sm:text-base font-light leading-relaxed">
-                    Formulated with pure botanical oils and hyaluronic acid to deeply hydrate, plump, and restore your skin’s youthful radiance. Dermatologically tested for sensitive skin.
-                </p>
-
-                <!-- Key Highlights List -->
-                <div class="grid grid-cols-2 gap-4 pt-2">
-                    <div class="border-l border-amber-500/40 pl-4 py-1">
-                        <h4 class="text-white font-medium text-sm">%100 Organik</h4>
-                        <p class="text-xs text-stone-500">100% Organic Ingredients</p>
-                    </div>
-                    <div class="border-l border-amber-500/40 pl-4 py-1">
-                        <h4 class="text-white font-medium text-sm">24 Saat Nem</h4>
-                        <p class="text-xs text-stone-500">24h Deep Hydration</p>
-                    </div>
-                </div>
-
-                <div class="pt-6">
-                    <a href="{{ route('shop.index') }}" class="inline-flex items-center gap-3 bg-stone-900 border border-stone-700 hover:border-amber-500 text-stone-100 px-8 py-3.5 rounded-full text-xs uppercase tracking-widest transition duration-300 hover:bg-amber-600 hover:text-white">
-                        <span>Keşfet & Discover</span>
-                        <span>&rarr;</span>
-                    </a>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<!-- 🌟 SHOWCASE SECTION 2: Text Left, Image Left (Reversed Layout) -->
-<section class="bg-stone-900/30 py-20 border-t border-stone-900 overflow-hidden">
-    <div class="max-w-7xl mx-auto px-6">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-
-            <!-- Text Content Side -->
-            <div class="space-y-6 text-left" dir="ltr">
-                <div class="inline-flex items-center gap-2 px-3 py-1 bg-rose-500/10 border border-rose-500/20 rounded-full text-rose-300 text-xs font-mono tracking-widest uppercase">
-                    Velvet Matte Lipstick Collection
-                </div>
-
-                <h2 class="text-3xl sm:text-5xl font-light tracking-tight text-white leading-tight font-serif">
-                    Kusursuz Dokunuş, <br> <span class="italic text-rose-200">Kalıcı Şıklık</span>
-                </h2>
-
-                <p class="text-stone-400 text-sm sm:text-base font-light leading-relaxed">
-                    Infused with jojoba oil and vitamin E, our velvet lipstick delivers rich pigmentation with an ultra-lightweight finish that lasts all day without drying your lips.
-                </p>
-
-                <!-- Features Badges -->
-                <div class="flex flex-wrap gap-3 pt-2">
-                    <span class="bg-stone-950 border border-stone-800 text-stone-300 text-xs px-4 py-2 rounded-lg">Vegan & Cruelty-Free</span>
-                    <span class="bg-stone-950 border border-stone-800 text-stone-300 text-xs px-4 py-2 rounded-lg">12 Hours Wear</span>
-                    <span class="bg-stone-950 border border-stone-800 text-stone-300 text-xs px-4 py-2 rounded-lg">Rich Pigment</span>
-                </div>
-
-                <div class="pt-6">
-                    <a href="{{ route('shop.index') }}" class="inline-flex items-center gap-3 bg-amber-600 hover:bg-amber-500 text-white px-8 py-3.5 rounded-full text-xs uppercase tracking-widest transition duration-300 shadow-lg">
-                        <span>Incele & Shop Now</span>
-                        <span>&rarr;</span>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Image Side -->
-            <div class="relative group">
-                <div class="absolute -inset-1 bg-gradient-to-r from-rose-600/20 to-amber-600/20 rounded-3xl blur-2xl opacity-50 group-hover:opacity-80 transition duration-1000"></div>
-                <div class="relative aspect-[4/5] rounded-3xl overflow-hidden border border-stone-800 shadow-2xl">
-                    <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?q=80&w=1000&auto=format&fit=crop"
-                         alt="Luxury Lipstick"
-                         class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
-                    <div class="absolute bottom-6 left-6 right-6 p-4 bg-black/40 backdrop-blur-md rounded-xl border border-white/10 text-right" dir="rtl">
-                        <p class="text-rose-300 font-medium text-sm">مجموعة أحمر الشفاه المخملي</p>
-                        <p class="text-xs text-stone-300">ألوان غنية وثبات يدوم طوال اليوم</p>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
 <!-- Featured Products Section -->
-<section class="bg-stone-950 border-t border-stone-900 py-24">
+<section class="bg-white border-t border-[#E7E2D8] py-24">
     <div class="max-w-7xl mx-auto px-6">
         <div class="flex flex-col items-center space-y-3 mb-16 text-center">
-            <span class="text-xs text-amber-500 uppercase tracking-[0.2em] font-medium">اخترنا لكِ</span>
-            <h2 class="text-3xl font-bold text-white tracking-wide">المنتجات المميزة</h2>
+            <span class="text-xs text-amber-800 uppercase tracking-[0.2em] font-semibold">{{ $copy['featured_sub'] }}</span>
+            <h2 class="text-3xl font-bold text-stone-900 tracking-wide">{{ $copy['featured_title'] }}</h2>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
             @forelse($featuredProducts as $product)
-                <div class="bg-stone-950 border border-stone-800/80 rounded-2xl overflow-hidden flex flex-col justify-between hover:border-amber-500/30 transition-all duration-300 group">
+                <div class="bg-[#FAF8F5] border border-[#E7E2D8] rounded-2xl overflow-hidden flex flex-col justify-between hover:border-amber-700/40 transition-all duration-300 group">
                     <div class="p-6 space-y-3">
-                        <h3 class="font-medium text-stone-100 text-base group-hover:text-amber-200 transition">{{ $product->name }}</h3>
-                        <p class="text-xs text-stone-400 font-light line-clamp-2 leading-relaxed">{{ $product->description }}</p>
+                        <h3 class="font-semibold text-stone-900 text-base group-hover:text-amber-800 transition">{{ $product->name }}</h3>
+                        <p class="text-xs text-stone-600 font-light line-clamp-2 leading-relaxed">{{ $product->description }}</p>
                     </div>
-                    <div class="p-6 border-t border-stone-900 flex items-center justify-between">
-                        <span class="font-semibold text-amber-400 text-sm">${{ number_format($product->price, 2) }}</span>
-                        <a href="{{ route('shop.show', $product->slug) }}" class="bg-stone-900 border border-stone-700 text-stone-200 text-xs px-4 py-2 rounded-full hover:bg-amber-600 hover:border-amber-600 hover:text-white transition-all">التفاصيل</a>
+                    <div class="p-6 border-t border-[#EFEAE0] flex items-center justify-between">
+                        <span class="font-semibold text-amber-800 text-sm">${{ number_format($product->price, 2) }}</span>
+                        <a href="{{ route('shop.show', $product->slug) }}" class="bg-white border border-[#DFD8CC] text-stone-900 text-xs px-4 py-2 rounded-full hover:bg-amber-700 hover:border-amber-700 hover:text-white transition-all">{{ $copy['details'] }}</a>
                     </div>
                 </div>
             @empty
-                <p class="text-center text-stone-500 col-span-4">لا توجد منتجات مميزة لعرضها حالياً.</p>
+                <p class="text-center text-stone-500 col-span-4">{{ $copy['featured_empty'] }}</p>
             @endforelse
         </div>
     </div>
 </section>
 
-<!-- 🩺 Floating Doctor Consultation Widget -->
-<div class="fixed bottom-6 right-6 z-50">
-    <!-- Floating Button -->
-    <button onclick="toggleConsultationModal()" class="group flex items-center gap-3 bg-stone-900/90 hover:bg-amber-600 border border-amber-500/40 text-white p-3 sm:px-5 sm:py-3.5 rounded-full shadow-2xl backdrop-blur-xl transition-all duration-300 hover:scale-105">
-        <div class="relative">
-            <span class="text-xl">🩺</span>
-            <span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-500 rounded-full animate-ping"></span>
-            <span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-500 rounded-full"></span>
-        </div>
-        <div class="text-right hidden sm:block">
-            <p class="text-xs font-semibold text-amber-300 group-hover:text-white transition">استشارة طبيب مختص</p>
-            <p class="text-[10px] text-stone-300 group-hover:text-stone-100 font-light">مجاناً عبر البريد الإلكتروني</p>
+<!-- Floating Consultation Widget -->
+<div class="fixed bottom-6 end-6 z-40">
+    <button type="button" onclick="toggleConsultationModal()" class="group flex items-center gap-3 bg-white hover:bg-amber-700 border border-[#DFD8CC] text-stone-900 hover:text-white p-3 sm:px-5 sm:py-3.5 rounded-full shadow-xl transition-all duration-300">
+        <span class="text-xl">🩺</span>
+        <div class="text-start hidden sm:block">
+            <p class="text-xs font-semibold">{{ $copy['consult_btn'] }}</p>
+            <p class="text-[10px] opacity-80 font-light">{{ $copy['consult_sub'] }}</p>
         </div>
     </button>
 </div>
 
-<!-- Consultation Modal / Chat Window -->
-<div id="consultationModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="bg-stone-950 border border-stone-800 rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl relative">
-
-        <!-- Modal Header -->
-        <div class="bg-stone-900 p-6 border-b border-stone-800 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-xl">
-                    👨‍⚕️
-                </div>
-                <div>
-                    <h3 class="text-sm font-semibold text-white">استشارة أخصائي البشرة والتجميل</h3>
-                    <p class="text-[11px] text-emerald-400 font-light flex items-center gap-1">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> متصل الآن لمساعدتك
-                    </p>
-                </div>
+<!-- Consultation Modal -->
+<div id="consultationModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-stone-900/50 backdrop-blur-sm">
+    <div class="bg-white border border-[#E7E2D8] rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl relative">
+        <div class="bg-[#FAF8F5] p-6 border-b border-[#E7E2D8] flex items-center justify-between">
+            <div>
+                <h3 class="text-sm font-semibold text-stone-900">{{ $copy['consult_title'] }}</h3>
+                <p class="text-[11px] text-emerald-700 font-light">{{ $copy['consult_online'] }}</p>
             </div>
-            <button onclick="toggleConsultationModal()" class="text-stone-400 hover:text-white text-xl font-bold">&times;</button>
+            <button type="button" onclick="toggleConsultationModal()" class="text-stone-500 hover:text-stone-900 text-xl font-bold">&times;</button>
         </div>
 
-        <!-- Form Body -->
-        <form id="consultationForm" onsubmit="submitConsultation(event)" class="p-6 space-y-4 text-right" dir="rtl">
+        <form id="consultationForm" onsubmit="submitConsultation(event)" class="p-6 space-y-4 text-start">
             @csrf
-
             <div id="responseAlert" class="hidden p-3 rounded-xl text-xs"></div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                    <label class="block text-xs text-stone-400 mb-1">الاسم الكامل *</label>
-                    <input type="text" name="name" required class="w-full bg-stone-900 border border-stone-800 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-amber-500">
+                    <label class="block text-xs text-stone-600 mb-1">{{ $copy['name_lbl'] }}</label>
+                    <input type="text" name="name" required class="w-full bg-[#FAF8F5] border border-[#DFD8CC] rounded-xl px-3 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-amber-700">
                 </div>
                 <div>
-                    <label class="block text-xs text-stone-400 mb-1">البريد الإلكتروني *</label>
-                    <input type="email" name="email" required class="w-full bg-stone-900 border border-stone-800 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-amber-500">
+                    <label class="block text-xs text-stone-600 mb-1">{{ $copy['email_lbl'] }}</label>
+                    <input type="email" name="email" required class="w-full bg-[#FAF8F5] border border-[#DFD8CC] rounded-xl px-3 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-amber-700">
                 </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                    <label class="block text-xs text-stone-400 mb-1">رقم الهاتف (اختياري)</label>
-                    <input type="text" name="phone" class="w-full bg-stone-900 border border-stone-800 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-amber-500">
+                    <label class="block text-xs text-stone-600 mb-1">{{ $copy['phone_lbl'] }}</label>
+                    <input type="text" name="phone" class="w-full bg-[#FAF8F5] border border-[#DFD8CC] rounded-xl px-3 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-amber-700">
                 </div>
                 <div>
-                    <label class="block text-xs text-stone-400 mb-1">نوع البشرة</label>
-                    <select name="skin_type" class="w-full bg-stone-900 border border-stone-800 rounded-xl px-3 py-2.5 text-xs text-stone-300 focus:outline-none focus:border-amber-500">
-                        <option value="عادية">بشرة عادية</option>
-                        <option value="جافة">بشرة جافة</option>
-                        <option value="دهنية">بشرة دهنية</option>
-                        <option value="مختلطة">بشرة مختلطة</option>
-                        <option value="حساسة">بشرة حساسة</option>
+                    <label class="block text-xs text-stone-600 mb-1">{{ $copy['skin_lbl'] }}</label>
+                    <select name="skin_type" class="w-full bg-[#FAF8F5] border border-[#DFD8CC] rounded-xl px-3 py-2.5 text-xs text-stone-900 focus:outline-none focus:border-amber-700">
+                        <option value="normal">Normal</option>
+                        <option value="dry">Dry</option>
+                        <option value="oily">Oily</option>
+                        <option value="combination">Combination</option>
+                        <option value="sensitive">Sensitive</option>
                     </select>
                 </div>
             </div>
 
             <div>
-                <label class="block text-xs text-stone-400 mb-1">مشكلتك أو استفسارك *</label>
-                <textarea name="message" rows="4" required placeholder="اشرحي حالة بشرتك أو المنتجات التي ترغبين في الاستفسار عنها..." class="w-full bg-stone-900 border border-stone-800 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-amber-500"></textarea>
+                <label class="block text-xs text-stone-600 mb-1">{{ $copy['msg_lbl'] }}</label>
+                <textarea name="message" rows="4" required placeholder="{{ $copy['msg_ph'] }}" class="w-full bg-[#FAF8F5] border border-[#DFD8CC] rounded-xl p-3 text-xs text-stone-900 focus:outline-none focus:border-amber-700"></textarea>
             </div>
 
-            <button type="submit" id="submitBtn" class="w-full bg-amber-600 hover:bg-amber-500 text-white py-3 rounded-xl text-xs font-semibold uppercase tracking-wider transition duration-300">
-                إرسال الاستشارة مجاناً
+            <button type="submit" id="submitBtn" class="w-full bg-amber-700 hover:bg-amber-800 text-white py-3 rounded-xl text-xs font-semibold uppercase tracking-wider transition">
+                {{ $copy['send_btn'] }}
             </button>
         </form>
-
     </div>
 </div>
 
 <script>
     function toggleConsultationModal() {
-        const modal = document.getElementById('consultationModal');
-        modal.classList.toggle('hidden');
+        document.getElementById('consultationModal').classList.toggle('hidden');
     }
 
     async function submitConsultation(e) {
         e.preventDefault();
         const form = document.getElementById('consultationForm');
         const btn = document.getElementById('submitBtn');
-        const alert = document.getElementById('responseAlert');
+        const alertBox = document.getElementById('responseAlert');
 
         btn.disabled = true;
-        btn.innerText = 'جاري الإرسال...';
-
-        const formData = new FormData(form);
+        btn.innerText = @json($copy['sending']);
 
         try {
             const response = await fetch("{{ route('consultation.send') }}", {
                 method: "POST",
-                headers: {
-                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                },
-                body: formData
+                headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}' },
+                body: new FormData(form)
             });
-
             const data = await response.json();
 
             if (data.success) {
-                alert.className = "p-3 rounded-xl text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
-                alert.innerText = data.message;
-                alert.classList.remove('hidden');
+                alertBox.className = "p-3 rounded-xl text-xs bg-emerald-50 text-emerald-800 border border-emerald-200";
+                alertBox.innerText = data.message;
+                alertBox.classList.remove('hidden');
                 form.reset();
                 setTimeout(() => toggleConsultationModal(), 3000);
             }
         } catch (error) {
-            alert.className = "p-3 rounded-xl text-xs bg-rose-500/20 text-rose-300 border border-rose-500/30";
-            alert.innerText = "حدث خطأ أثناء الإرسال، يرجى المحاولة لاحقاً.";
-            alert.classList.remove('hidden');
+            alertBox.className = "p-3 rounded-xl text-xs bg-rose-50 text-rose-800 border border-rose-200";
+            alertBox.innerText = @json($copy['send_err']);
+            alertBox.classList.remove('hidden');
         } finally {
             btn.disabled = false;
-            btn.innerText = 'إرسال الاستشارة مجاناً';
+            btn.innerText = @json($copy['send_btn']);
         }
     }
 </script>
 
-<!-- Main Luxury Footer -->
-<footer class="bg-stone-950 text-stone-400 border-t border-stone-800/80 pt-20 pb-12">
-    <div class="max-w-7xl mx-auto px-6">
-
-        <!-- Footer Columns Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-16 border-b border-stone-900">
-
-            <!-- Column 1: Contact Information (معلومات التواصل) -->
-            <div class="space-y-4">
-                <h3 class="text-white text-base font-semibold tracking-wider uppercase border-b border-amber-500/30 pb-3">معلومات التواصل</h3>
-                <ul class="space-y-3 text-xs font-light">
-                    <li class="flex items-center gap-3">
-                        <span class="text-amber-500 text-sm">📍</span>
-                        <span>إسطنبول، تركيا - شارع الموضة</span>
-                    </li>
-                    <li class="flex items-center gap-3">
-                        <span class="text-amber-500 text-sm">📞</span>
-                        <span dir="ltr" class="text-right">+90 (555) 000-0000</span>
-                    </li>
-                    <li class="flex items-center gap-3">
-                        <span class="text-amber-500 text-sm">✉️</span>
-                        <a href="mailto:info@dleclat.com" class="hover:text-amber-400 transition">info@dleclat.com</a>
-                    </li>
-                    <li class="flex items-center gap-3">
-                        <span class="text-amber-500 text-sm">🕒</span>
-                        <span>الإثنين - السبت: 9:00 ص - 8:00 م</span>
-                    </li>
-                </ul>
-            </div>
-
-            <!-- Column 2: All Products (جميع المنتجات) -->
-            <div class="space-y-4">
-                <h3 class="text-white text-base font-semibold tracking-wider uppercase border-b border-amber-500/30 pb-3">جميع المنتجات</h3>
+<!-- Footer Details -->
+<footer class="bg-[#FAF8F5] text-stone-600 border-t border-[#E7E2D8] pt-16 pb-12">
+    <div class="max-w-7xl mx-auto px-6 space-y-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-[#EFEAE0]">
+            <div class="space-y-3">
+                <h3 class="text-stone-900 text-sm font-semibold border-b border-amber-700/30 pb-2">{{ $copy['f_contact'] }}</h3>
                 <ul class="space-y-2.5 text-xs font-light">
-                    <li><a href="#" class="hover:text-amber-400 transition">DL ECLAT & مكياج</a></li>
-                    <li><a href="#" class="hover:text-amber-400 transition">العناية بالبشرة</a></li>
-                    <li><a href="#" class="hover:text-amber-400 transition">العناية بالشعر</a></li>
-                    <li><a href="#" class="hover:text-amber-400 transition">العناية بالجسم</a></li>
-                    <li><a href="#" class="hover:text-amber-400 transition">منتجات خاصة لكي</a></li>
-                    <li><a href="#" class="hover:text-amber-400 transition">منتجات حسب اختيارك</a></li>
-                    <li><a href="#" class="hover:text-amber-400 transition">العروض الحصرية</a></li>
+                    <li>📍 {{ $copy['f_addr'] }}</li>
+                    <li dir="ltr">📞 +90 (555) 000-0000</li>
+                    <li>✉️ <a href="mailto:info@dleclat.com" class="hover:text-amber-800 transition">info@dleclat.com</a></li>
+                    <li>🕒 {{ $copy['f_hours'] }}</li>
                 </ul>
             </div>
 
-            <!-- Column 3: Privacy & Policies (سياسة الخصوصية والشروط) -->
-            <div class="space-y-4">
-                <h3 class="text-white text-base font-semibold tracking-wider uppercase border-b border-amber-500/30 pb-3">سياسة الخصوصية</h3>
-                <ul class="space-y-2.5 text-xs font-light">
-                    <li><a href="#" class="hover:text-amber-400 transition">الشروط والأحكام</a></li>
-                    <li><a href="#" class="hover:text-amber-400 transition">الشهادات ومعايير الجودة</a></li>
-                    <li><a href="#" class="hover:text-amber-400 transition">سياسة الاستخدام العادل</a></li>
-                    <li><a href="#" class="hover:text-amber-400 transition">المنتجات الموصى بها</a></li>
-                    <li><a href="#" class="hover:text-amber-400 transition">سياسة الإرجاع والشحن</a></li>
+            <div class="space-y-3">
+                <h3 class="text-stone-900 text-sm font-semibold border-b border-amber-700/30 pb-2">{{ $copy['f_products'] }}</h3>
+                <ul class="space-y-2 text-xs font-light">
+                    <li><a href="{{ route('shop.index') }}" class="hover:text-amber-800 transition">D’L ÉCLAT</a></li>
+                    <li><a href="{{ route('catalog') }}" class="hover:text-amber-800 transition">{{ $copy['cta_catalog'] }}</a></li>
                 </ul>
             </div>
 
-            <!-- Column 4: Brand Intro & Newsletter -->
-            <div class="space-y-4">
-                <h3 class="text-white text-base font-semibold tracking-wider uppercase border-b border-amber-500/30 pb-3">عن الماركة</h3>
-                <p class="text-xs text-stone-400 font-light leading-relaxed">
-                    نقدم لكِ في DL ECLAT أفضل مستحضرات التجميل والعناية الفاخرة المصممة بمكونات طبيعية لتعزيز جمالك وإشراقتك اليومية.
-                </p>
-                <div class="pt-2">
-                    <span class="text-[10px] uppercase tracking-widest text-amber-500 font-semibold block mb-2">اشتركي للتوصل بجديدنا</span>
-                    <form class="flex items-center">
-                        <input type="email" placeholder="البريد الإلكتروني..." class="bg-stone-900 text-xs text-white px-3 py-2 rounded-r-lg border border-stone-800 focus:outline-none focus:border-amber-500 w-full">
-                        <button type="submit" class="bg-amber-600 hover:bg-amber-500 text-white text-xs px-4 py-2 rounded-l-lg transition">انضمام</button>
-                    </form>
-                </div>
+            <div class="space-y-3">
+                <h3 class="text-stone-900 text-sm font-semibold border-b border-amber-700/30 pb-2">{{ $copy['f_policies'] }}</h3>
+                <ul class="space-y-2 text-xs font-light">
+                    <li><a href="{{ route('about') }}" class="hover:text-amber-800 transition">{{ $copy['f_about'] }}</a></li>
+                    <li><a href="{{ route('contact') }}" class="hover:text-amber-800 transition">{{ $copy['f_contact'] }}</a></li>
+                </ul>
             </div>
 
-        </div>
-
-        <!-- Social Media Icons Section -->
-        <div class="flex justify-center items-center gap-6 py-8">
-            <a href="#" class="w-10 h-10 rounded-full bg-stone-900 border border-stone-800 flex items-center justify-center text-stone-300 hover:text-amber-400 hover:border-amber-500/50 transition duration-300">
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
-            </a>
-            <a href="#" class="w-10 h-10 rounded-full bg-stone-900 border border-stone-800 flex items-center justify-center text-stone-300 hover:text-amber-400 hover:border-amber-500/50 transition duration-300">
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.5 5H18V0h-3.808C10.592 0 9 1.847 9 5.052V8z"/></svg>
-            </a>
-            <a href="#" class="w-10 h-10 rounded-full bg-stone-900 border border-stone-800 flex items-center justify-center text-stone-300 hover:text-amber-400 hover:border-amber-500/50 transition duration-300">
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-            </a>
-        </div>
-
-        <!-- Privacy & Cookie Notice Banner (مطابق للصورة) -->
-        <div class="bg-stone-900/80 border border-stone-800 rounded-2xl p-6 text-center space-y-3 max-w-3xl mx-auto shadow-2xl backdrop-blur-md">
-            <p class="text-xs text-stone-300 font-light leading-relaxed">
-                Sitemizde en iyi kullanıcı deneyimini yaşayabilmenizi sağlamak için çerezler ve izleme yöntemleri kullanıyoruz. Siteye giriş yaparak bu bilgilere erişmemize izin vermiş olursunuz.
-            </p>
-            <p class="text-xs text-stone-400">
-                Daha fazla bilgi için <a href="#" class="text-amber-400 underline hover:text-amber-300 transition">Çerez Politikası</a> sayfamızı inceleyebilirsiniz.
-            </p>
-            <div class="pt-2">
-                <button onclick="this.parentElement.parentElement.remove()" class="bg-white text-black hover:bg-stone-200 font-medium text-xs px-8 py-2.5 rounded-full transition shadow-md">
-                    Kabul et ve pencereyi kapat
-                </button>
+            <div class="space-y-3">
+                <h3 class="text-stone-900 text-sm font-semibold border-b border-amber-700/30 pb-2">{{ $copy['f_about'] }}</h3>
+                <p class="text-xs text-stone-600 font-light leading-relaxed">{{ $copy['f_brand_desc'] }}</p>
+                <form class="flex items-center pt-1">
+                    <input type="email" placeholder="{{ $copy['f_news_ph'] }}" class="bg-white text-xs text-stone-900 px-3 py-2 rounded-s-lg border border-[#DFD8CC] focus:outline-none focus:border-amber-700 w-full">
+                    <button type="submit" class="bg-amber-700 hover:bg-amber-800 text-white text-xs px-4 py-2 rounded-e-lg transition">{{ $copy['f_news_btn'] }}</button>
+                </form>
             </div>
         </div>
 
-        <!-- Copyright -->
-        <div class="text-center text-[11px] text-stone-600 pt-8 font-light">
-            &copy; {{ date('Y') }} DL ECLAT. Tous droits réservés. Designed for Luxury.
+        <div class="bg-white border border-[#E7E2D8] rounded-2xl p-6 text-center space-y-3 max-w-3xl mx-auto shadow-sm">
+            <p class="text-xs text-stone-700 font-light leading-relaxed">{{ $copy['cookie_p1'] }}</p>
+            <p class="text-xs text-stone-500">
+                {{ $copy['cookie_p2'] }} <a href="{{ route('about') }}" class="text-amber-800 underline">{{ $copy['cookie_link'] }}</a>.
+            </p>
+            <button type="button" onclick="this.parentElement.remove()" class="bg-stone-900 text-white hover:bg-amber-700 font-medium text-xs px-8 py-2.5 rounded-full transition">
+                {{ $copy['cookie_btn'] }}
+            </button>
         </div>
 
+        <div class="text-center text-[11px] text-stone-500 pt-2">
+            &copy; {{ date('Y') }} {{ $copy['copyright'] }}
+        </div>
     </div>
 </footer>
 @endsection
