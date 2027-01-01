@@ -12,10 +12,12 @@
     </style>
 
     <!-- Background Video -->
-    <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover opacity-50 scale-105">
-        <source src="{{ asset('videos/hero.mp4') }}" type="video/mp4">
-        <source src="https://assets.mixkit.co/videos/preview/mixkit-woman-applying-creams-to-her-face-41553-large.mp4" type="video/mp4">
-    </video>
+ <video autoplay loop muted playsinline preload="auto"
+       poster="https://qgcogsubsyvabqppkfbk.supabase.co/storage/v1/object/public/branding/CE6D2D27-FB6D-4FD9-A583-E17935F454AD.PNG"
+       class="absolute inset-0 w-full h-full object-cover opacity-70">
+    <source src="https://qgcogsubsyvabqppkfbk.supabase.co/storage/v1/object/public/branding/1.mp4" type="video/mp4">
+    <source src="https://assets.mixkit.co/videos/preview/mixkit-woman-applying-creams-to-her-face-41553-large.mp4" type="video/mp4">
+</video>
 
     <!-- Luxury Vignette Overlay -->
     <div class="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/20 to-stone-950/80"></div>
