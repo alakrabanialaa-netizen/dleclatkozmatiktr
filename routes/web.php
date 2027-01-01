@@ -8,6 +8,15 @@ use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\ConsultationController;
+
+// تبديل اللغة (عربي / تركي / إنجليزي)
+Route::get('/lang/{locale}', function (string $locale) {
+    if (in_array($locale, ['ar', 'tr', 'en'], true)) {
+        session()->put('locale', $locale);
+    }
+    return redirect()->back();
+})->name('locale.switch');
+
 // إدارة الاستشارات الطبية في لوحة التحكم
 Route::resource('consultations', ConsultationController::class)->only(['index', 'show', 'destroy']);
 Route::post('/consultation/send', [ConsultationController::class, 'store'])->name('consultation.send');
