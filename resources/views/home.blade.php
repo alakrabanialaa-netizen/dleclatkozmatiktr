@@ -296,12 +296,12 @@
 <div class="bg-[#FAF8F5] text-stone-800">
 
     {{-- ============ TOP BAR (sticky, above everything) ============ --}}
-    <nav class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-[#E7E2D8] shadow-sm">
+    <nav class="bg-white/95 backdrop-blur-md border-b border-[#E7E2D8] shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
             <ul class="flex items-center gap-2 sm:gap-3 overflow-x-auto no-scrollbar py-3 justify-start sm:justify-center whitespace-nowrap">
                 @foreach($barItems as $item)
                     <li>
-                        <a href="{{ route('shop.index', ['search' => $item['q']]) }}"
+                        <a href="{{ route('shop.index', ['q' => $item['q']]) }}"
                            class="inline-block bg-[#FAF8F5] hover:bg-amber-700 border border-[#DFD8CC] hover:border-amber-700 text-stone-800 hover:text-white text-xs sm:text-sm font-medium px-4 sm:px-5 py-2 rounded-full transition-all duration-300">
                             {{ $copy[$item['key']] }}
                         </a>
@@ -334,7 +334,7 @@
 
         <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4 sm:gap-5">
             @foreach($concerns as $concern)
-                <a href="{{ route('shop.index', ['search' => $concern['q']]) }}"
+                <a href="{{ route('shop.index', ['q' => $concern['q']]) }}"
                    class="group bg-white border border-[#E7E2D8] rounded-2xl overflow-hidden shadow-sm hover:shadow-lg hover:border-amber-700/50 hover:-translate-y-1 transition-all duration-300 reveal">
                     <div class="aspect-[4/5] overflow-hidden">
                         <img src="{{ $concern['img'] }}" alt="{{ $copy[$concern['key']] }}" loading="lazy"
@@ -594,54 +594,7 @@
         </div>
     </div>
 
-    {{-- ============ FOOTER ============ --}}
-    <footer class="bg-[#FAF8F5] text-stone-600 border-t border-[#E7E2D8] pt-16 pb-12">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-[#EFEAE0]">
-                <div class="space-y-3">
-                    <h3 class="text-stone-900 text-sm font-semibold border-b border-amber-700/30 pb-2">{{ $copy['f_contact'] }}</h3>
-                    <ul class="space-y-2.5 text-xs font-light">
-                        <li>📍 {{ $copy['f_addr'] }}</li>
-                        <li dir="ltr">📞 +90 (555) 000-0000</li>
-                        <li>✉️ <a href="mailto:info@dleclat.com" class="hover:text-amber-800 transition">info@dleclat.com</a></li>
-                        <li>🕒 {{ $copy['f_hours'] }}</li>
-                    </ul>
-                </div>
-
-                <div class="space-y-3">
-                    <h3 class="text-stone-900 text-sm font-semibold border-b border-amber-700/30 pb-2">{{ $copy['f_products'] }}</h3>
-                    <ul class="space-y-2 text-xs font-light">
-                        <li><a href="{{ route('shop.index') }}" class="hover:text-amber-800 transition">D’L ÉCLAT</a></li>
-                        <li><a href="#categories" class="hover:text-amber-800 transition">{{ $copy['cats_title'] }}</a></li>
-                        <li><a href="{{ route('catalog') }}" class="hover:text-amber-800 transition">{{ $copy['cta_catalog'] }}</a></li>
-                    </ul>
-                </div>
-
-                <div class="space-y-3">
-                    <h3 class="text-stone-900 text-sm font-semibold border-b border-amber-700/30 pb-2">{{ $copy['f_policies'] }}</h3>
-                    <ul class="space-y-2 text-xs font-light">
-                        <li><a href="{{ route('about') }}" class="hover:text-amber-800 transition">{{ $copy['f_about'] }}</a></li>
-                        <li><a href="{{ route('contact') }}" class="hover:text-amber-800 transition">{{ $copy['f_contact'] }}</a></li>
-                        <li><a href="{{ route('about') }}" class="hover:text-amber-800 transition">{{ $copy['cookie_link'] }}</a></li>
-                    </ul>
-                </div>
-
-                <div class="space-y-3">
-                    <h3 class="text-stone-900 text-sm font-semibold border-b border-amber-700/30 pb-2">{{ $copy['f_about'] }}</h3>
-                    <p class="text-xs text-stone-600 font-light leading-relaxed">{{ $copy['f_brand_desc'] }}</p>
-                    <form id="newsletterForm" class="flex items-center pt-1">
-                        <input type="email" required placeholder="{{ $copy['f_news_ph'] }}" class="bg-white text-xs text-stone-900 px-3 py-2 rounded-s-lg border border-[#DFD8CC] focus:outline-none focus:border-amber-700 w-full">
-                        <button type="submit" class="bg-amber-700 hover:bg-amber-800 text-white text-xs px-4 py-2 rounded-e-lg transition">{{ $copy['f_news_btn'] }}</button>
-                    </form>
-                    <p id="newsletterMsg" class="hidden text-[11px] text-emerald-700"></p>
-                </div>
-            </div>
-
-            <div class="text-center text-[11px] text-stone-500 pt-8">
-                &copy; {{ date('Y') }} {{ $copy['copyright'] }}
-            </div>
-        </div>
-    </footer>
+    {{-- Footer lives in layouts/app (removed duplicate here) --}}
 </div>
 
 <script>
@@ -708,12 +661,5 @@
         cookieBanner.remove();
     });
 
-    document.getElementById('newsletterForm').addEventListener('submit', function (e) {
-        e.preventDefault();
-        const msg = document.getElementById('newsletterMsg');
-        msg.innerText = @json($copy['f_news_ok']);
-        msg.classList.remove('hidden');
-        this.reset();
-    });
 </script>
 @endsection
